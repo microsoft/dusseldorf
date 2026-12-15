@@ -1,7 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
-import { Link, makeStyles, MessageBar, Subtitle1, Text, Textarea } from "@fluentui/react-components";
+import { Link, makeStyles, MessageBar, Subtitle1, Text, Textarea, useId } from "@fluentui/react-components";
 import { dump, YAMLException } from "js-yaml";
 import { useEffect, useState } from "react";
 
@@ -23,6 +23,7 @@ interface ITemplateDetailsProps {
 
 export const TemplateDetails = ({ template }: ITemplateDetailsProps): JSX.Element => {
     const styles = useStyles();
+    const titleId = useId("template-title");
 
     const [activeTemplate, setActiveTemplate] = useState<Template | undefined>(template);
     const [payload, setPayload] = useState<string>(template ? dump(template.rules) : "");
@@ -62,11 +63,12 @@ export const TemplateDetails = ({ template }: ITemplateDetailsProps): JSX.Elemen
     if (activeTemplate) {
         return (
             <div className="stack vstack-gap">
-                <Subtitle1>{activeTemplate.title}</Subtitle1>
+                <Subtitle1 id={titleId}>{activeTemplate.title}</Subtitle1>
 
                 <Text>{activeTemplate.description}</Text>
 
                 <Textarea
+                    aria-labelledby={titleId}
                     className={styles.textarea}
                     onChange={(_, data) => {
                         setPayload(data.value);
